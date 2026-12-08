@@ -10,7 +10,7 @@ const NAV_ITEMS = [
 ];
 
 const DISPLAY_TITLE_CLASS =
-  'font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-none text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.3)]';
+  'font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-none text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.3)]';
 
 export default function App() {
   const [siteVisible, setSiteVisible] = useState(false);
@@ -38,7 +38,7 @@ export default function App() {
               <a
                 key={item.label}
                 href={item.href}
-                className="font-sans text-sm sm:text-[15px] font-light tracking-wide text-white transition-opacity duration-200 hover:opacity-70"
+                className="font-sans text-sm sm:text-[15px] font-bold tracking-wide text-white transition-opacity duration-200 hover:opacity-70"
               >
                 {item.label}
               </a>
@@ -56,7 +56,7 @@ export default function App() {
             aria-label="Featured showcase"
             className="grid w-full grid-cols-1 items-center gap-5 md:grid-cols-[1fr_auto_1fr] md:gap-8 lg:gap-12"
           >
-            <p className="text-center md:text-right font-sans text-base sm:text-lg font-light tracking-wide text-white">
+            <p className="text-center md:text-right font-sans text-base sm:text-lg font-bold tracking-wide text-white">
               Design at the finest
             </p>
 
@@ -64,7 +64,7 @@ export default function App() {
               <ImageShowcase />
             </div>
 
-            <p className="text-center md:text-left font-sans text-base sm:text-lg font-light tracking-wide text-white">
+            <p className="text-center md:text-left font-sans text-base sm:text-lg font-bold tracking-wide text-white">
               In depth branding
             </p>
           </section>
