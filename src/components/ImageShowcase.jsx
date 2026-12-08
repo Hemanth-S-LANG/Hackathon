@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { BOTTOM_IMAGES, TIMING } from '../config/media';
 
 /**
- * Bottom-middle image showcase that continuously crossfades through images.
+ * Image showcase with a smooth blur-and-scale cross-dissolve transition.
  */
 export default function ImageShowcase({
   images = BOTTOM_IMAGES,
@@ -45,14 +45,20 @@ export default function ImageShowcase({
               src={image.src}
               alt={image.alt}
               style={{ objectPosition: image.objectPosition || '50% 50%' }}
-              className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-in-out ${
+              className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform,filter] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isActive
-                  ? 'opacity-100 scale-100'
-                  : 'opacity-0 scale-[1.03] pointer-events-none'
+                  ? 'opacity-100 scale-100 blur-0'
+                  : 'opacity-0 scale-110 blur-[6px] pointer-events-none'
               }`}
             />
           );
         })}
+
+        {/* Subtle top & bottom edge vignette so overlapping text blends smoothly */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B1836]/40 via-transparent to-[#0B1836]/45"
+        />
       </div>
 
       {showDots && images.length > 1 && (
