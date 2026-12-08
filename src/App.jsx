@@ -1,6 +1,7 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import ImageShowcase from './components/ImageShowcase';
 import IntroSplash from './components/IntroSplash';
+import { BOTTOM_IMAGES, TIMING } from './config/media';
 
 const NAV_ITEMS = [
   { label: 'Work', href: '#work' },
@@ -10,17 +11,28 @@ const NAV_ITEMS = [
 ];
 
 const DISPLAY_TITLE_CLASS =
-  'font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-none text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.3)]';
+  'relative z-20 font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-semibold tracking-tight leading-[0.86] text-white drop-shadow-[0_6px_26px_rgba(0,0,0,0.55)] select-none';
 
 export default function App() {
   const [siteVisible, setSiteVisible] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
 
   const handleRevealStart = useCallback(() => {
     setSiteVisible(true);
   }, []);
 
+  useEffect(() => {
+    if (BOTTOM_IMAGES.length <= 1) return undefined;
+
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % BOTTOM_IMAGES.length);
+    }, TIMING.slideIntervalMs);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <div className="relative min-h-dvh w-full overflow-x-hidden bg-[radial-gradient(circle_at_center,_#142957_0%,_#0B1836_55%,_#060E20_100%)] text-white">
+    <div className="relative min-h-dvh w-full overflow-x-hidden bg-[#0B1836] text-white">
       <IntroSplash onRevealStart={handleRevealStart} />
 
       <div
@@ -47,21 +59,27 @@ export default function App() {
         </header>
 
         {/* Main Editorial Composition */}
-        <main className="my-auto flex flex-col items-center justify-center gap-6 sm:gap-8 py-6">
-          {/* Top Middle Title */}
-          <h1 className={DISPLAY_TITLE_CLASS}>Distinct</h1>
+        <main className="my-auto flex flex-col items-center justify-center gap-4 md:gap-0 py-6">
+          {/* Top Middle Title overlapping top edge of changing images */}
+          <h1 className={`${DISPLAY_TITLE_CLASS} md:-mb-5 lg:-mb-6`}>
+            Distinct
+          </h1>
 
           {/* Center Row: Left Text — Changing Photos — Right Text */}
           <section
             aria-label="Featured showcase"
-            className="grid w-full grid-cols-1 items-center gap-5 md:grid-cols-[1fr_auto_1fr] md:gap-8 lg:gap-12"
+            className="relative z-10 grid w-full grid-cols-1 items-center gap-6 md:grid-cols-[1fr_auto_1fr] md:gap-16 lg:gap-24 xl:gap-32"
           >
             <p className="text-center md:text-right font-sans text-base sm:text-lg font-bold tracking-wide text-white">
               Design at the finest
             </p>
 
             <div className="flex justify-center">
-              <ImageShowcase />
+              <ImageShowcase
+                images={BOTTOM_IMAGES}
+                activeIndex={activeSlide}
+                showDots={false}
+              />
             </div>
 
             <p className="text-center md:text-left font-sans text-base sm:text-lg font-bold tracking-wide text-white">
@@ -69,8 +87,38 @@ export default function App() {
             </p>
           </section>
 
-          {/* Bottom Middle Title (same font size as Distinct) */}
-          <p className={DISPLAY_TITLE_CLASS}>Starts Deep</p>
+          {/* Bottom Middle Title overlapping bottom edge of changing images (same font size as Distinct) */}
+          <p className={`${DISPLAY_TITLE_CLASS} md:-mt-5 lg:-mt-6`}>
+            Starts Deep
+          </p>
+
+          {/* Slide indicator pills cleanly below Starts Deep */}
+          {BOTTOM_IMAGES.length > 1 && (
+            <div
+              className="mt-5 flex items-center gap-1.5"
+              role="tablist"
+              aria-label="Image showcase slides"
+            >
+              {BOTTOM_IMAGES.map((image, index) => {
+                const isActive = index === activeSlide;
+                return (
+                  <button
+                    key={image.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Show image ${index + 1}`}
+                    onClick={() => setActiveSlide(index)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      isActive
+                        ? 'w-5 bg-white'
+                        : 'w-1.5 bg-white/35 hover:bg-white/60'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          )}
         </main>
       </div>
     </div>

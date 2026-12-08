@@ -1,30 +1,37 @@
 /**
  * Media configuration for Distinct — Starts Deep.
- * Replace these paths with your own images placed inside `public/images/`
- * (or import them directly from `src/assets/`).
  */
 
 export const INTRO_IMAGE = {
-  src: '/images/intro.svg',
+  src: '/images/photo-1.jpg',
   alt: 'Distinct opening visual',
 };
 
 export const BOTTOM_IMAGES = [
   {
-    src: '/images/slide-1.svg',
-    alt: 'Editorial frame 01',
+    src: '/images/photo-1.jpg',
+    alt: 'Maren healthcare branding',
+    objectPosition: '50% 45%',
   },
   {
-    src: '/images/slide-2.svg',
-    alt: 'Editorial frame 02',
+    src: '/images/photo-2.jpg',
+    alt: 'Astronaut on lunar surface',
+    objectPosition: '50% 45%',
   },
   {
-    src: '/images/slide-3.svg',
-    alt: 'Editorial frame 03',
+    src: '/images/photo-3.jpg',
+    alt: 'Festive snow globe',
+    objectPosition: '50% 55%',
   },
   {
-    src: '/images/slide-4.svg',
-    alt: 'Editorial frame 04',
+    src: '/images/photo-4.jpg',
+    alt: 'Mon Pitet Placement flag',
+    objectPosition: '50% 50%',
+  },
+  {
+    src: '/images/photo-5.jpg',
+    alt: 'VR headset visual',
+    objectPosition: '50% 30%',
   },
 ];
 

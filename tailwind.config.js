@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Syne"', 'system-ui', 'sans-serif'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
         sans: ['"Outfit"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {

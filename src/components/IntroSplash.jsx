@@ -34,12 +34,12 @@ export default function IntroSplash({ onRevealStart, onComplete }) {
   return (
     <div
       aria-hidden={isFading}
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#071126] transition-opacity duration-700 ease-out ${
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#0B1836] transition-opacity duration-700 ease-out ${
         isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
       <div
-        className={`relative w-56 sm:w-72 md:w-80 aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15 transition-all duration-700 ease-out ${
+        className={`relative w-72 sm:w-96 md:w-[28rem] aspect-[16/10] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15 transition-all duration-700 ease-out ${
           isFading ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
         }`}
       >
