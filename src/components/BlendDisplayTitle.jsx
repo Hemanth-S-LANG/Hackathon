@@ -1,7 +1,7 @@
 /**
- * Display title where only the portion overlapping the photo sweeps right-to-left
- * with the incoming image's color and texture during transitions, while the rest
- * of the text remains crisp white.
+ * Display title that stays normal solid white at rest, and during transitions
+ * makes only the ~40% overlapping band semi-transparent while sweeping the
+ * incoming image's color and texture right-to-left across it.
  */
 export default function BlendDisplayTitle({
   as: Tag = 'p',
@@ -12,47 +12,64 @@ export default function BlendDisplayTitle({
   transitionKey = 0,
   className = '',
 }) {
-  const verticalClip =
-    overlapZone === 'bottom' ? 'inset(62% 0 0 0)' : 'inset(0 0 62% 0)';
+  const nonOverlapClip =
+    overlapZone === 'bottom' ? 'inset(0 0 40% 0)' : 'inset(40% 0 0 0)';
+  const overlapClip =
+    overlapZone === 'bottom' ? 'inset(60% 0 0 0)' : 'inset(0 0 60% 0)';
 
   return (
     <Tag
-      className={`relative z-20 inline-block font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-semibold tracking-tight leading-[0.86] text-white select-none whitespace-nowrap drop-shadow-[0_6px_26px_rgba(0,0,0,0.55)] ${className}`}
+      className={`relative z-20 inline-block font-display text-5xl sm:text-7xl md:text-[5.25rem] lg:text-[6.25rem] font-semibold tracking-tight leading-[0.86] text-white select-none whitespace-nowrap drop-shadow-[0_6px_26px_rgba(0,0,0,0.55)] ${className}`}
     >
-      {/* Crisp white base text (always intact outside the overlap zone) */}
-      <span>{children}</span>
+      {!isTransitioning ? (
+        <span>{children}</span>
+      ) : (
+        <>
+          {/* Non-overlapping 60%: stays normal solid white */}
+          <span className="block" style={{ clipPath: nonOverlapClip }}>
+            {children}
+          </span>
 
-      {/* Only the overlapping edge sweeps right-to-left during transition */}
-      {isTransitioning && image && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 block"
-          style={{ clipPath: verticalClip }}
-        >
+          {/* Overlapping 40%: undergoes transparency + RTL image blend only during transition */}
           <span
-            key={transitionKey}
-            className="animate-rtl-overlap-sweep relative block"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 block"
+            style={{ clipPath: overlapClip }}
           >
-            <span style={{ color: image.accentColor || '#FFFFFF' }}>
-              {children}
-            </span>
             <span
-              className="pointer-events-none absolute inset-0 block bg-no-repeat"
-              style={{
-                backgroundImage: `url(${image.src})`,
-                backgroundSize: '130%',
-                backgroundPosition: image.textFillPosition || '50% 50%',
-                WebkitBackgroundClip: 'text',
-                backgroundClip: 'text',
-                color: 'transparent',
-                filter: 'brightness(1.3) saturate(1.35)',
-                opacity: 0.92,
-              }}
+              key={`dip-${transitionKey}`}
+              className="animate-overlap-white-dip block text-white"
             >
               {children}
             </span>
+
+            {image && (
+              <span
+                key={`sweep-${transitionKey}`}
+                className="animate-rtl-overlap-sweep pointer-events-none absolute inset-0 block"
+              >
+                <span style={{ color: image.accentColor || '#FFFFFF', opacity: 0.65 }}>
+                  {children}
+                </span>
+                <span
+                  className="pointer-events-none absolute inset-0 block bg-no-repeat"
+                  style={{
+                    backgroundImage: `url(${image.src})`,
+                    backgroundSize: '125%',
+                    backgroundPosition: image.textFillPosition || '50% 50%',
+                    WebkitBackgroundClip: 'text',
+                    backgroundClip: 'text',
+                    color: 'transparent',
+                    filter: 'brightness(1.35) saturate(1.3)',
+                    opacity: 0.85,
+                  }}
+                >
+                  {children}
+                </span>
+              </span>
+            )}
           </span>
-        </span>
+        </>
       )}
     </Tag>
   );

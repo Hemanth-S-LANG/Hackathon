@@ -95,14 +95,14 @@ export default function App() {
 
             {/* Center Photo + Overwriting Titles */}
             <div className="order-1 md:order-2 flex flex-col items-center justify-self-center">
-              {/* Distinct aligned to the start (left) of the photo, bottom edge overlaps */}
+              {/* Distinct aligned to the start (left) of the photo, bottom 40% overlaps */}
               <BlendDisplayTitle
                 as="h1"
                 image={currentImage}
                 overlapZone="bottom"
                 isTransitioning={isTransitioning}
                 transitionKey={transitionKey}
-                className="self-start -mb-4 sm:-mb-5 md:-mb-6"
+                className="self-start -mb-5 sm:-mb-7 md:-mb-8 lg:-mb-9"
               >
                 Distinct
               </BlendDisplayTitle>
@@ -117,14 +117,14 @@ export default function App() {
                 />
               </div>
 
-              {/* Starts Deep shifted slightly right, top edge overlaps */}
+              {/* Starts Deep shifted further right, top 40% overlaps */}
               <BlendDisplayTitle
                 as="p"
                 image={currentImage}
                 overlapZone="top"
                 isTransitioning={isTransitioning}
                 transitionKey={transitionKey}
-                className="self-end translate-x-3 sm:translate-x-6 md:translate-x-10 -mt-4 sm:-mt-5 md:-mt-6"
+                className="self-end translate-x-8 sm:translate-x-14 md:translate-x-20 lg:translate-x-24 -mt-5 sm:-mt-7 md:-mt-8 lg:-mt-9"
               >
                 Starts Deep
               </BlendDisplayTitle>

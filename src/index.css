@@ -85,3 +85,19 @@
 .animate-rtl-overlap-sweep {
   animation: rtlOverlapSweep 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+@keyframes overlapWhiteDip {
+  0% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-overlap-white-dip {
+  animation: overlapWhiteDip 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
