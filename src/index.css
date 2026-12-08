@@ -16,3 +16,72 @@
     font-family: 'Outfit', system-ui, -apple-system, sans-serif;
   }
 }
+
+@keyframes imageEnlargePulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.075);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRtl {
+  0% {
+    transform: translateX(100%);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRtl {
+  0% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-35%);
+    opacity: 0;
+  }
+}
+
+@keyframes rtlOverlapSweep {
+  0% {
+    clip-path: inset(0 0 0 100%);
+    opacity: 1;
+  }
+  55% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  80% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0.9;
+  }
+  100% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+}
+
+.animate-image-enlarge {
+  animation: imageEnlargePulse 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-in-rtl {
+  animation: slideInRtl 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-out-rtl {
+  animation: slideOutRtl 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-rtl-overlap-sweep {
+  animation: rtlOverlapSweep 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
